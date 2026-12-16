@@ -26,8 +26,8 @@ inline constexpr const char* bypass = "bypass";
 
 inline constexpr int schemaVersion = 1;
 
-// Styles, in parameter order. Each is an original voicing aimed at one of the
-// five circuit families the research doc describes.
+// Styles, in parameter order. Each voicing is aimed at one of five classic
+// circuit families.
 enum class Style
 {
     reel = 0,      // tape-machine record preamp

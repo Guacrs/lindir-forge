@@ -140,7 +140,7 @@ TEST_CASE("Delay line delays by whole samples", "[oversampling]")
     CHECK(data[0] == 0.0f);
 }
 
-TEST_CASE("Each style's curve leads with the harmonic the original shows", "[curves]")
+TEST_CASE("Each style's curve leads with its intended harmonic", "[curves]")
 {
     const double amplitude = std::pow(10.0, -1.2 / 20.0);
     const bool evenLeads[] = { false, true, false, true, true }; // Reel, Console, Germanium, Triode, Pentode

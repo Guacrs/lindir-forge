@@ -117,10 +117,10 @@ TEST_CASE("Output does not depend on the host's block size", "[engine]")
     }
 }
 
-TEST_CASE("Leading harmonic per style matches the original", "[engine][harmonics]")
+TEST_CASE("Leading harmonic per style matches its voicing", "[engine][harmonics]")
 {
-    // Third-party measurements of the original: Console, Triode and Pentode
-    // lead with the 2nd harmonic, Reel and Germanium with the 3rd.
+    // Console, Triode and Pentode lead with the 2nd harmonic, Reel and
+    // Germanium with the 3rd.
     const bool evenLeads[] = { false, true, false, true, true };
     const double rate = 48000.0;
     const int order = 15, length = 1 << order;
@@ -347,11 +347,10 @@ TEST_CASE("Tone tilts about 6 dB each way around 800 Hz", "[engine][filters]")
     CHECK(std::abs(gainDb(bright, 800.0) - gainDb(flat, 800.0)) < 0.5);
 }
 
-TEST_CASE("Drive 0 colour per style follows the original's measured tone", "[engine][styles]")
+TEST_CASE("Drive 0 colour per style matches its voicing", "[engine][styles]")
 {
-    // Relative to 1 kHz. Third-party measurements of the original at Drive 0:
-    // Console +2.6 dB, Germanium -2.6 dB and Triode +1.9 dB at 16 kHz;
-    // Pentode -6.6 dB at 20 Hz; Reel within half a dB.
+    // Relative to 1 kHz at Drive 0: Console +2.6 dB, Germanium -2.6 dB and
+    // Triode +1.9 dB at 16 kHz; Pentode -6.6 dB at 20 Hz; Reel within half a dB.
     struct Target { Style style; double hz; double db; };
     const Target targets[] = {
         { Style::reel, 16000.0, 0.0 },      { Style::reel, 20.0, 0.0 },

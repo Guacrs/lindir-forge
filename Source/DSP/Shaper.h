@@ -12,8 +12,8 @@ namespace lindirf
 {
 
 // One style's voicing: the static curve, its bias, and the fixed filters
-// around it (a Wiener-Hammerstein layout). These are first estimates from the
-// research doc; they get refitted once reference renders exist.
+// around it (a Wiener-Hammerstein layout). These are first estimates; they get
+// refitted once reference renders exist.
 struct Voicing
 {
     // Curve: a blend of an asymmetric tanh (separate knee for each polarity)

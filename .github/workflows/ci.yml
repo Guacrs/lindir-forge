@@ -203,6 +203,6 @@ jobs:
 
             `LindirForge-AU.zip` is the plug-in. Unzip and copy `Lindir Forge.component` into `~/Library/Audio/Plug-Ins/Components`, then rescan plug-ins in Logic Pro.
 
-            `LindirForge-editor.png` is a headless render of the editor after a few seconds of a synthetic drum-and-bass signal through Triode. `docs/measurements.md` in the repository is the bench report against the published measurements of the original.
+            `LindirForge-editor.png` is a headless render of the editor after a few seconds of a synthetic drum-and-bass signal through Triode. `docs/measurements.md` in the repository is the bench report.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

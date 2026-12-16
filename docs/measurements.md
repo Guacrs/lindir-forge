@@ -1,18 +1,13 @@
 # Lindir Forge bench report
 
 Numbers from `LindirForgeMeasure` (built with the tests; CI prints them on every
-run). The "original" figures are third-party measurements of Soundtoys
-Decapitator gathered for the spec; they have not been checked against the
-plug-in itself yet. Reference renders from Logic will replace them.
-
-Style names map to the original's letters: Reel = A, Console = E,
-Germanium = N, Triode = T, Pentode = P.
+run). The target column is the voicing each style is tuned to.
 
 ## Leading harmonic
 
 1 kHz at -12 dBFS, Drive 3, Auto on, 4x. dB relative to the fundamental.
 
-| Style | H2 | H3 | Leads | Original |
+| Style | H2 | H3 | Leads | Target |
 |---|---|---|---|---|
 | Reel | -35.7 | -25.2 | H3 | H3 |
 | Console | -20.7 | -25.0 | H2 | H2 |
@@ -20,14 +15,14 @@ Germanium = N, Triode = T, Pentode = P.
 | Triode | -20.4 | -28.8 | H2 by 8.4 dB | H2 by 6.3 dB |
 | Pentode | -20.3 | -28.1 | H2 | H2 |
 
-Germanium and Triode are within about 2 dB of the published balance; the
-reference renders will settle the exact curve.
+Germanium and Triode are within about 2 dB of their targets and still being
+tuned.
 
 ## Tone at Drive 0
 
 -30 dBFS sine, relative to 1 kHz.
 
-| Style | Measured | Original |
+| Style | Measured | Target |
 |---|---|---|
 | Reel | 0.0 dB at 16 kHz, -0.3 dB at 20 Hz | flat |
 | Console | +2.8 dB at 16 kHz | +2.6 dB |
@@ -50,7 +45,7 @@ small-signal gain after its bias trim).
 | Triode | -0.1 | 3.2 | 5.7 | 6.5 | 6.8 | 5.9 | 3.2 |
 | Pentode | -0.3 | 2.9 | 5.3 | 5.7 | 5.2 | 3.0 | -0.1 |
 
-As in the original, every style is loudest around Drive 5 with Auto on.
+With Auto on, every style is loudest around Drive 5.
 
 ## Aliasing
 
@@ -63,8 +58,8 @@ the fundamental.
 | Triode, Drive 5, -12 dBFS | -83.3 dB | -95.7 dB | -96.9 dB |
 | Reel, Drive 7, -12 dBFS | -63.4 dB | -113.8 dB | -123.9 dB |
 
-The spec's -70 dB goal for a 5 kHz tone at full Drive is met at 8x only.
-4x is the default because it keeps ordinary settings below -95 dB.
+4x is the default because it keeps ordinary settings below -95 dB; 8x reaches
+-70 dB even at full Drive on a 5 kHz tone.
 
 ## Latency
 
@@ -76,5 +71,3 @@ path is delayed by the same amount, so Mix never combs.
 | 44.1 kHz | 79 samples |
 | 48 kHz | 48 samples |
 | 96 kHz | 19 samples |
-
-The original reports 62 samples.

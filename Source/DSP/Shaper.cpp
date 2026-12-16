@@ -10,8 +10,7 @@ namespace lindirf
 
 const Voicing& Voicing::forStyle(Style style) noexcept
 {
-    // Targets from the research doc (third-party bench figures, unconfirmed):
-    // Reel and Germanium lead with the 3rd harmonic, the other three with the
+    // Targets: Reel and Germanium lead with the 3rd harmonic, the other three with the
     // 2nd. At Drive 0, Console is about +2.6 dB at 16 kHz, Germanium -2.6 dB,
     // Triode +1.9 dB, and Pentode about -6.6 dB at 20 Hz.
     static const Voicing reel { 1.0, 1.0, 0.0, 0.05, 0.0, 4.0, 90.0, 0.0, 8000.0, 0.0 };

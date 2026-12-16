@@ -20,7 +20,7 @@ constexpr double dcBlockHz = 5.0;
 constexpr float envelopeAttackSeconds = 0.002f;
 constexpr float envelopeReleaseSeconds = 0.06f;
 // Auto takes back this share of the Drive knob's gain, so a typical level is
-// loudest near the middle of the knob, as measured on the original.
+// loudest near the middle of the knob.
 constexpr float autoShare = 0.5f;
 
 inline float dbToGain(float db) noexcept { return std::pow(10.0f, db * 0.05f); }
@@ -207,11 +207,11 @@ void ForgeEngine::updateStyleFilters(bool resetStates) noexcept
     voicing = Voicing::forStyle(activeStyle);
     styleTrim = static_cast<float>(1.0 / Curve::slope(voicing, voicing.bias));
 
-    const auto fluxIn = voicing.fluxDb != 0.0 ? BiquadCoefficients::lowShelf(sampleRate, voicing.fluxHz, plainQ, voicing.fluxDb)
+    const auto fluxIn = std::abs(voicing.fluxDb) > 1.0e-9 ? BiquadCoefficients::lowShelf(sampleRate, voicing.fluxHz, plainQ, voicing.fluxDb)
                                               : BiquadCoefficients::identity();
-    const auto fluxOut = voicing.fluxDb != 0.0 ? BiquadCoefficients::lowShelf(sampleRate, voicing.fluxHz, plainQ, -voicing.fluxDb)
+    const auto fluxOut = std::abs(voicing.fluxDb) > 1.0e-9 ? BiquadCoefficients::lowShelf(sampleRate, voicing.fluxHz, plainQ, -voicing.fluxDb)
                                                : BiquadCoefficients::identity();
-    const auto shelf = voicing.highShelfDb != 0.0
+    const auto shelf = std::abs(voicing.highShelfDb) > 1.0e-9
                            ? BiquadCoefficients::highShelf(sampleRate, voicing.highShelfHz, plainQ, voicing.highShelfDb)
                            : BiquadCoefficients::identity();
     const auto lowCut = voicing.lowCutHz > 0.0 ? BiquadCoefficients::onePoleHighPass(sampleRate, voicing.lowCutHz)
