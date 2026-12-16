@@ -160,7 +160,13 @@ float PluginState::getLowCutHz() const noexcept
 }
 
 bool PluginState::isThump() const noexcept { return flag(thump); }
-float PluginState::getTone() const noexcept { return juce::jlimit(toneMin, toneMax, tone->load(std::memory_order_relaxed)); }
+float PluginState::getTone() const noexcept
+{
+    // Rounded to 0.01 so the centre reads exactly 0 after the host's
+    // normalised round trip, whatever the platform's float rounding.
+    const float value = std::round(tone->load(std::memory_order_relaxed) * 100.0f) / 100.0f;
+    return juce::jlimit(toneMin, toneMax, value);
+}
 
 float PluginState::getHighCutHz() const noexcept
 {
