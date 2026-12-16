@@ -1,7 +1,6 @@
 # Lindir Forge
 
-A saturation Audio Unit for Logic Pro, modelled on the behaviour of Soundtoys
-Decapitator, with its own look. Personal use. Stage 1 is a straight clone of
+A saturation Audio Unit for Logic Pro, Personal use. Stage 1 is a straight clone of
 the original's controls and character; improvements come after it matches.
 
 ![Editor](docs/editor.png)
